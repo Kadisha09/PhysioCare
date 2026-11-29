@@ -191,3 +191,15 @@ resets on restart.
 | S8-R6 | `data-testid` attributes from tables 7.3 and 8.2; detail route `/<resource>/:id` | https://github.com/Kadisha09/PhysioCare/blob/370bd843138b382aff3231fd14010534da1f842a/frontend/src/components/Layout.jsx#L254, https://github.com/Kadisha09/PhysioCare/blob/370bd843138b382aff3231fd14010534da1f842a/frontend/src/components/SedintaCard.jsx#L34,https://github.com/Kadisha09/PhysioCare/blob/370bd843138b382aff3231fd14010534da1f842a/frontend/src/pages/SedintaDetaliuPage.jsx#L54-L60, https://github.com/Kadisha09/PhysioCare/blob/370bd843138b382aff3231fd14010534da1f842a/frontend/src/pages/NotFoundPage.jsx#L5| `querySelector` in the console |
 | S8-R7 | README Stage 8 section + AI log |https://github.com/Kadisha09/PhysioCare/blob/main/README.md, https://github.com/Kadisha09/PhysioCare/blob/main/ai-log/etapa-08.md | read |
 | S8-R8 | commit `"Stage 8"` pushed |https://github.com/Kadisha09/PhysioCare/commit/5c6a97f4b7d2d56d2689eb1b4ce9dad7af92b70f | commit history |
+
+## Stage 9 Verification
+
+| ID | Requirement | Where (permalink) | How to check |
+| :--- | :--- | :--- | :--- |
+| `S9-R1` | npm run dev in backend/ starts the API on 3001 | https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/backend/package.json, https://github.com/Kadisha09/PhysioCare/blob/main/backend/src/server.js | run it, open `/health` |
+| `S9-R2` | all five routes answer with the right codes | https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/backend/src/routes/sedinte.js#L28-L73 | curl commands from README |
+| `S9-R3` | invalid data returns 400 with a clear message | https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/backend/src/validation.js#L6-L38 | POST with empty title |
+| `S9-R4` | React app works with json-server removed | https://github.com/Kadisha09/PhysioCare/blob/main/frontend/package.json, https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/frontend/src/api.js#L13-L17 | stop everything but backend |
+| `S9-R5` | no CORS errors in the browser console |https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/backend/src/app.js#L8 | open console |
+| `S9-R6` | README Stage 9 section + AI log | https://github.com/Kadisha09/PhysioCare/blob/main/README.md, https://github.com/Kadisha09/PhysioCare/blob/main/ai-log/etapa-09.md | read |
+| `S9-R7` | commit "Stage 9" pushed | https://github.com/Kadisha09/PhysioCare/commit/d45b579dff4b2fe068d3cd5945a0426e4a60e0d6, https://github.com/Kadisha09/PhysioCare/commit/ab67a47d0ccc419c4f66733ccca4bfc4912aff75 | commit history |
