@@ -2,7 +2,6 @@
   "resource": "sedinte",
   "title": "titlu",
   "done": "efectuata",
-  "sample": {
-    "tip": "masaj"
-  }
+  "sample": { "tip": "masaj", "categorie_id": 1 },
+  "categories": "categorii"
 }

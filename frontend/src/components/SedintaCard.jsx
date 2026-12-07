@@ -36,6 +36,9 @@ export default function SedintaCard({ sedinta, onToggle, onDelete }) {
               {sedinta.titlu}
             </Link>
             <span className={`badge badge-${sedinta.tip}`}>{eticheta}</span>
+            {sedinta.categorie_nume && (
+              <span className={styles.categorie}>{sedinta.categorie_nume}</span>
+            )}
           </div>
         </div>
       </div>

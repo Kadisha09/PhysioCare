@@ -4,6 +4,7 @@ import SedintaForm from "../components/SedintaForm.jsx";
 import {
   createSedinta,
   deleteSedinta,
+  fetchCategorii,
   fetchSedinte,
   updateSedinta,
 } from "../api.js";
@@ -11,6 +12,7 @@ import styles from "./SedintePage.module.css";
 
 export default function SedintePage() {
   const [sedinte, setSedinte] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -18,8 +20,15 @@ export default function SedintePage() {
     let ignore = false;
     async function load() {
       try {
-        const data = await fetchSedinte();
-        if (!ignore) setSedinte(data);
+        // cele două cereri pleacă în paralel
+        const [dateSedinte, dateCategorii] = await Promise.all([
+          fetchSedinte(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setSedinte(dateSedinte);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -34,7 +43,7 @@ export default function SedintePage() {
 
   async function handleAdd(sedinta) {
     const creata = await createSedinta(sedinta);
-    setSedinte((prev) => [...prev, creata]);
+    setSedinte((prev) => [creata, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
@@ -66,7 +75,7 @@ export default function SedintePage() {
     <div className={styles.grid}>
       <section className={`panel ${styles.formPanel}`}>
         <h2>Adaugă ședință</h2>
-        <SedintaForm onAdd={handleAdd} />
+        <SedintaForm categorii={categorii} onSubmit={handleAdd} />
       </section>
 
       <section className="panel">

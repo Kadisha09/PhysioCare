@@ -46,3 +46,7 @@ export function deleteSedinta(id) {
     method: "DELETE",
   });
 }
+
+export function fetchCategorii() {
+  return request("/categorii");
+}
