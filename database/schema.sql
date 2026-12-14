@@ -1,5 +1,3 @@
-
-
 SET NAMES utf8mb4;
 
 CREATE DATABASE IF NOT EXISTS physiocare
@@ -40,15 +38,18 @@ CREATE TABLE sedinte (
   INDEX idx_sedinte_user (user_id)
 );
 
--- Date initiale
+-- Date inițiale
 INSERT INTO categorii (nume) VALUES ('Recuperare lombară'), ('Recuperare cervicală'), ('Membru inferior');
 
--- Etapa 10: utilizator demo; autentificarea vine in Etapa 11 (parola nu este folosita inca)
-INSERT INTO users (id, nume, email, parola_hash)
-VALUES (1, 'Utilizator Demo', 'demo@physiocare.local', 'not-set-until-s11');
+-- Utilizatori demo, parola pentru amândoi: parola123 (hash bcrypt, cost 10)
+INSERT INTO users (id, nume, email, parola_hash) VALUES
+  (1, 'Ana Demo', 'ana@physiocare.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC'),
+  (2, 'Bogdan Demo', 'bogdan@physiocare.local', '$2b$10$HFA5AEE1YiIQ3gqqta6b9.yxY9arLAxWj9EVfMuje3PeDMuipcoEC');
 
+-- Ședințe diferite pentru fiecare utilizator (ca separarea datelor să se vadă)
 INSERT INTO sedinte (user_id, categorie_id, titlu, efectuata, tip) VALUES
   (1, 1, 'Exerciții de stabilizare lombară', FALSE, 'kinetoterapie'),
   (1, 2, 'Terapie curenți interferențiali cervical', TRUE, 'electroterapie'),
   (1, 3, 'Masaj decontracturant gambă', FALSE, 'masaj'),
-  (1, NULL, 'Evaluare funcțională generală', FALSE, 'kinetoterapie');
+  (2, 1, 'Mobilizare articulară genunchi', FALSE, 'kinetoterapie'),
+  (2, NULL, 'Evaluare funcțională generală', FALSE, 'kinetoterapie');
