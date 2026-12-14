@@ -200,7 +200,7 @@ task. Editing is done on the detail page.
 | S8-R7 | README Stage 8 section + AI log |https://github.com/Kadisha09/PhysioCare/blob/main/README.md, https://github.com/Kadisha09/PhysioCare/blob/main/ai-log/etapa-08.md | read |
 | S8-R8 | commit `"Stage 8"` pushed |https://github.com/Kadisha09/PhysioCare/commit/5c6a97f4b7d2d56d2689eb1b4ce9dad7af92b70f | commit history |
 
-## Stage 9 Verification
+## Verification table 9
 
 | ID | Requirement | Where (permalink) | How to check |
 | :--- | :--- | :--- | :--- |
@@ -211,3 +211,18 @@ task. Editing is done on the detail page.
 | `S9-R5` | no CORS errors in the browser console |https://github.com/Kadisha09/PhysioCare/blob/ab67a47d0ccc419c4f66733ccca4bfc4912aff75/backend/src/app.js#L8 | open console |
 | `S9-R6` | README Stage 9 section + AI log | https://github.com/Kadisha09/PhysioCare/blob/main/README.md, https://github.com/Kadisha09/PhysioCare/blob/main/ai-log/etapa-09.md | read |
 | `S9-R7` | commit "Stage 9" pushed | https://github.com/Kadisha09/PhysioCare/commit/d45b579dff4b2fe068d3cd5945a0426e4a60e0d6, https://github.com/Kadisha09/PhysioCare/commit/ab67a47d0ccc419c4f66733ccca4bfc4912aff75 | commit history |
+
+
+## Verification table 10
+
+| ID | Requirement | Where (permalink) | How to check |
+| :--- | :--- | :--- | :--- |
+| **S10-R1** | three tables with primary and foreign keys | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/database/schema.sql#L15-L41 | read |
+| **S10-R2** | data survives server and container restart | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/docker-compose.yml#L17-L30 | restart, refresh |
+| **S10-R3** | list shows the category name via JOIN | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/backend/src/routes/sedinte.js#L11-L16 | open the list |
+| **S10-R4** | add, edit, toggle, delete from the UI | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/frontend/src/pages/SedintaDetaliuPage.jsx#L44-L155 | try each |
+| **S10-R5** | no SQL built from client values | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/backend/src/routes/sedinte.js#L63-L78 | search for `${` in queries |
+| **S10-R6** | .env not on GitHub, app user is not root | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/.gitignore și https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/.env.example | repo file list |
+| **S10-R7** | compose up starts the DB, down -v resets it | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/docker-compose.yml | run both |
+| **S10-R8** | README Stage 10 section + AI log | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/README.md și https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/ai-log/etapa-10.md | read |
+| **S10-R9** | commit "Stage 10" pushed | https://github.com/Kadisha09/PhysioCare/commit/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272 | commit history |
