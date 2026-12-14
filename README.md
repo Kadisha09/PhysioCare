@@ -232,3 +232,17 @@ body. Demo accounts:ana@physiocare.local and bogdan@physiocare.local, password p
 | **S10-R7** | compose up starts the DB, down -v resets it | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/docker-compose.yml | run both |
 | **S10-R8** | README Stage 10 section + AI log | https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/README.md și https://github.com/Kadisha09/PhysioCare/blob/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272/ai-log/etapa-10.md | read |
 | **S10-R9** | commit "Stage 10" pushed | https://github.com/Kadisha09/PhysioCare/commit/abcfa97d6359a5bc0579d92cbfbd9ed2f82e9272 | commit history |
+
+## Verification table 11
+
+| ID | Requirement | Where (permalink) | How to check |
+| :--- | :--- | :--- | :--- |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | https://github.com/Kadisha09/PhysioCare/blob/436ebd8e559c4c9323989b568e41a50309a4acd3/backend/src/routes/auth.js#L26-L53 | `SELECT parola_hash FROM users` |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | https://github.com/Kadisha09/PhysioCare/blob/436ebd8e559c4c9323989b568e41a50309a4acd3/backend/src/routes/auth.js#L56-L71 | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | https://github.com/Kadisha09/PhysioCare/blob/436ebd8e559c4c9323989b568e41a50309a4acd3/backend/src/app.js#L17-L18 , https://github.com/Kadisha09/PhysioCare/blob/436ebd8e559c4c9323989b568e41a50309a4acd3/backend/src/middleware/auth.js#L4-L18 | curl without header |
+| S11-R4 | two users see different lists | https://github.com/Kadisha09/PhysioCare/blob/494c5a4b7cd33be259f66e0c91264f88a91d7dc6/backend/src/routes/sedinte.js#L45-L52 | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | https://github.com/Kadisha09/PhysioCare/blob/494c5a4b7cd33be259f66e0c91264f88a91d7dc6/backend/src/routes/sedinte.js#L27-L41 | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id | https://github.com/Kadisha09/PhysioCare/blob/494c5a4b7cd33be259f66e0c91264f88a91d7dc6/backend/src/routes/sedinte.js#L60-L75 | search for `DEMO_USER_ID`, `req.body.user_id` |
+| S11-R7 | refresh keeps the session, logout closes it | https://github.com/Kadisha09/PhysioCare/blob/494c5a4b7cd33be259f66e0c91264f88a91d7dc6/frontend/src/auth/AuthContext.jsx#L17-L25 | refresh, then Ieșire |
+| S11-R8 | README Stage 11 section + AI log |https://github.com/Kadisha09/PhysioCare/blob/main/README.md , https://github.com/Kadisha09/PhysioCare/blob/main/ai-log/etapa-11.md | read |
+| S11-R9 | commit "Stage 11" pushed |https://github.com/Kadisha09/PhysioCare/commit/436ebd8e559c4c9323989b568e41a50309a4acd3 | commit history |
